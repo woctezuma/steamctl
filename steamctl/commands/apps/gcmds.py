@@ -244,7 +244,7 @@ def cmd_apps_licenses_add(args):
                 try:
                     error = EPurchaseResultDetail(resp.json()['purchaseresultdetail'])
                     LOG.error(f'Result: {error!r}')
-                except:
+                except (ValueError, KeyError, TypeError):
                     LOG.error(f'Request failed with HTTP {resp.status_code}')
                 continue
 

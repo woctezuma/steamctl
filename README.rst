@@ -91,6 +91,49 @@ Command list
     |- favorite           Favourite workshop items
     \- unfavorite         Unfavourite workshop items
 
+Usage examples
+--------------
+
+.. code:: bash
+
+    # Parse a SteamID in any format
+    steamctl steamid "[U:1:39734272]"
+    steamctl steamid "STEAM_0:0:1"
+    steamctl steamid 76561198000000000
+
+    # List all owned apps
+    steamctl apps list
+
+    # Activate a product key
+    steamctl apps activate_key XXXXX-XXXXX-XXXXX
+
+    # List licenses on your account
+    steamctl apps licenses list
+
+    # Get product info for an app
+    steamctl apps product_info 440
+
+    # Generate a Steam Guard code
+    steamctl authenticator code
+
+    # Add a new authenticator
+    steamctl authenticator add
+
+    # Idle specific games for card drops
+    steamctl assistant idle-games 440 730
+
+    # Automatically idle all games with remaining card drops
+    steamctl assistant idle-cards
+
+    # Download depot files
+    steamctl depot download 440
+
+    # Search the workshop
+    steamctl workshop search "gmod"
+
+    # Call a WebAPI endpoint
+    steamctl webapi call ISteamUser/GetPlayerSummaries v2 steamids=76561198000000000
+
 Previews
 --------
 

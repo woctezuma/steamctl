@@ -67,13 +67,28 @@ def main():
                 if args.log_level == 'debug':
                     _LOG.exception(exp)
                 else:
-                    _LOG.error(str(exp))
-
+                    _LOG.error("Steam error: %s", str(exp))
                 rcode = 1
-
-            # unhandled exceptions
+            elif isinstance(exp, (ConnectionError, TimeoutError)):
+                _LOG.error("Network error: %s", str(exp))
+                _LOG.error("Check your internet connection and try again")
+                rcode = 1
+            elif isinstance(exp, ValueError):
+                _LOG.error("Invalid input: %s", str(exp))
+                rcode = 1
+            elif isinstance(exp, FileNotFoundError):
+                _LOG.error("File not found: %s", str(exp))
+                rcode = 1
+            elif isinstance(exp, PermissionError):
+                _LOG.error("Permission denied: %s", str(exp))
+                rcode = 1
             else:
-                raise
+                if args.log_level == 'debug':
+                    _LOG.exception("Unhandled exception: %s", exp)
+                else:
+                    _LOG.error("Unexpected error: %s: %s", type(exp).__name__, str(exp))
+                    _LOG.error("Run with --log_level debug for full traceback")
+                rcode = 1
     else:
         _LOG.debug('_cmd_func attribute is missing')
         rcode = 1
