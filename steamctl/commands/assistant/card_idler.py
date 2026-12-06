@@ -232,7 +232,31 @@ def cmd_assistant_idle_games(args):
 
             # check requested app ids against the license list
             app_ids = args.app_ids
-            # TODO
+
+            if not s.licenses:
+                s.wait_event(EMsg.ClientLicenseList, raises=False, timeout=10)
+
+            owned_app_ids = set()
+            if s.licenses:
+                license_ids = list(s.licenses)
+                for i in range(0, len(license_ids), 100):
+                    chunk = license_ids[i:i+100]
+                    packages = s.get_product_info(packages=chunk)['packages']
+                    for pkg_id in chunk:
+                        info = packages.get(pkg_id, {})
+                        owned_app_ids.update(info.get('appids', {}).values())
+
+            valid_app_ids = [app_id for app_id in app_ids if app_id in owned_app_ids]
+            skipped = [app_id for app_id in app_ids if app_id not in owned_app_ids]
+
+            if skipped:
+                LOG.warning("Skipping apps without a license: %s", ', '.join(map(str, skipped)))
+
+            if not valid_app_ids:
+                LOG.error("None of the requested apps are licensed on this account")
+                return 1
+
+            app_ids = valid_app_ids
 
             # idle games
             LOG.info("Idling apps: %s", ', '.join(map(str, app_ids)))

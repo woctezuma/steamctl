@@ -138,7 +138,8 @@ class CachingSteamClient(SteamClient):
         if changefile.exists():
             try:
                 change_number = int(changefile.read_text())
-            except:
+            except (ValueError, TypeError):
+                self._LOG.warning("Invalid change number in cache file, resetting")
                 changefile.remove()
 
         self._LOG.debug("Checking PICS for app changes")
