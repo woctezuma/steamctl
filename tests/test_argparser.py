@@ -21,6 +21,17 @@ class TestGenerateParser:
         args, _ = parser.parse_known_args([])
         assert args.log_level == "info"
 
+    def test_log_level_env_var(self, monkeypatch):
+        monkeypatch.setenv('STEAMCTL_LOGLEVEL', 'debug')
+        parser = generate_parser(pre=True)
+        args, _ = parser.parse_known_args([])
+        assert args.log_level == "debug"
+
+    def test_log_level_invalid_choice(self):
+        parser = generate_parser(pre=True)
+        with pytest.raises(SystemExit):
+            parser.parse_args(["--log_level", "verbose"])
+
 
 class TestRegisterCommand:
     def test_register_function_requires_name(self):
@@ -35,3 +46,9 @@ class TestRegisterCommand:
             @register_command("test_dup_cmd_xyz")
             def cmd2():
                 pass
+
+    def test_register_success(self):
+        @register_command("test_success_cmd_xyz")
+        def cmd(sp):
+            pass
+        assert "test_success_cmd_xyz" in _subcommands
