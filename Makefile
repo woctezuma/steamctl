@@ -5,8 +5,10 @@ Available commands:
 
 	make init       - install python dependancies
 
+	make test       - run the test suite
+
 	make dist		- build source distribution
-	mage register	- register in pypi
+	make register	- register in pypi
 	make upload 	- upload to pypi
 
 endef
@@ -17,6 +19,9 @@ help:
 
 init:
 	pip install -r requirements.txt
+
+test:
+	python -m pytest
 
 clean:
 	rm -rf dist steamctl.egg-info build
