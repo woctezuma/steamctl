@@ -17,7 +17,7 @@ Install directly from ``github``:
 
 .. code:: bash
 
-    pip install git+https://github.com/ValvePython/steamctl#egg=steamctl
+    pip install git+https://github.com/woctezuma/steamctl#egg=steamctl
 
 
 Command list

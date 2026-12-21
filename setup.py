@@ -28,7 +28,7 @@ setup(
     version=__version__,
     description='Take control of Steam from your terminal',
     long_description=long_description,
-    url='https://github.com/ValvePython/steamctl',
+    url='https://github.com/woctezuma/steamctl',
     author=__author__,
     author_email='rossen@rgp.io',
     license='MIT',
